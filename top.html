@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>科技風自適應頂欄 (Top)</title>
+    <style>
+        body, html {
+            margin: 0;
+            padding: 0;
+            width: 100%;
+            height: 100%;
+            background-color: #0a0c14; /* 保持與主色調一致的深色底 */
+            overflow: hidden;
+            display: flex;
+            justify-content: center; /* 圖片水平居中 */
+            align-items: center;    /* 圖片垂直居中 */
+        }
+
+        .adaptive-banner {
+            width: 100%;
+            height: 100%;
+            /* 
+               💡 自適應核心設定：
+               cover: 圖片會填滿整個區域，超出部分會被裁切（適合滿版背景）
+               contain: 圖片會完整顯示，並等比例縮放以適應高度 250px（適合包含標題或 Logo 的圖片）
+               您可以根據 top.png 的設計，在下方更換這兩個屬性：
+            */
+            object-fit: contain; 
+            
+            /* 科技風霓虹底框陰影，呼應側邊欄 */
+            box-shadow: inset 0 -5px 15px rgba(0, 240, 255, 0.15);
+        }
+    </style>
+</head>
+<body>
+
+    <!-- 請確保您的圖片名稱為 top.png -->
+    <img src="top.png" alt="System Banner" class="adaptive-banner">
+
+</body>
+</html>

@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>科技風自適應選單 (Left)</title>
+    <style>
+        :root {
+            --bg-color: #0a0c14;
+            --panel-bg: rgba(16, 22, 37, 0.9);
+            --neon-blue: #00f0ff;
+            --neon-green: #39ff14;
+            --text-color: #d1f4ff;
+        }
+
+        body {
+            margin: 0;
+            padding: 0;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            font-family: 'Courier New', Courier, monospace;
+            height: 100vh;
+            box-sizing: border-box;
+            overflow-x: hidden; /* 防止左右出現滾動條 */
+            
+            /* 科技風背景網格 */
+            background-image: 
+                linear-gradient(rgba(18, 24, 41, 0.5) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(18, 24, 41, 0.5) 1px, transparent 1px);
+            background-size: 15px 15px;
+        }
+
+        /* 微弱的 CRT 掃描線特效 */
+        body::before {
+            content: " ";
+            display: block;
+            position: fixed;
+            top: 0; left: 0; bottom: 0; right: 0;
+            background: linear-gradient(rgba(18, 16, 16, 0) 50%, rgba(0, 0, 0, 0.15) 50%);
+            z-index: 10;
+            background-size: 100% 4px;
+            pointer-events: none;
+        }
+
+        /* 側邊選單容器：移除固定寬度，改為 100% 填滿 iframe */
+        .sidebar {
+            width: 100%;
+            min-height: 100vh;
+            background: var(--panel-bg);
+            border-right: 2px solid var(--neon-blue);
+            box-shadow: 0 0 20px rgba(0, 240, 255, 0.2);
+            display: flex;
+            flex-direction: column;
+            padding: 15px;
+            box-sizing: border-box;
+        }
+
+        .system-title {
+            font-size: 1rem;
+            font-weight: bold;
+            text-align: center;
+            padding-bottom: 15px;
+            margin-bottom: 20px;
+            border-bottom: 1px dashed var(--neon-blue);
+            color: var(--neon-blue);
+            text-shadow: 0 0 8px rgba(0, 240, 255, 0.5);
+            letter-spacing: 1px;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        /* 選單按鈕：優化內距，確保在 24% 寬度下不擠壓變形 */
+        .menu-btn {
+            background: transparent;
+            border: 1px solid rgba(0, 240, 255, 0.3);
+            color: var(--text-color);
+            padding: 12px 15px;
+            margin-bottom: 12px;
+            text-align: left;
+            font-size: 0.9rem; /* 稍微縮小字型以適應窄屏 */
+            cursor: pointer;
+            position: relative;
+            transition: all 0.3s ease;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-sizing: border-box;
+            width: 100%;
+        }
+
+        .menu-btn::before {
+            content: '';
+            position: absolute;
+            left: 0; top: 0; height: 100%; width: 0;
+            background: rgba(0, 240, 255, 0.1);
+            transition: width 0.3s ease;
+            z-index: -1;
+        }
+
+        .menu-btn:hover {
+            border-color: var(--neon-blue);
+            box-shadow: 0 0 12px rgba(0, 240, 255, 0.4);
+            color: #fff;
+            text-shadow: 0 0 5px #fff;
+            transform: translateX(3px);
+        }
+
+        .menu-btn:hover::before {
+            width: 100%;
+        }
+
+        /* 啟用狀態 */
+        .menu-btn.active {
+            border-color: var(--neon-green);
+            color: var(--neon-green);
+            box-shadow: 0 0 12px rgba(57, 255, 20, 0.3);
+            text-shadow: 0 0 5px var(--neon-green);
+            font-weight: bold;
+        }
+
+        .menu-btn.active::after {
+            content: '◄';
+            font-size: 0.7rem;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="sidebar">
+        <div class="system-title">游立辰的選單</div>
+
+        <!-- 01 // 首頁 (右側 frame 開啟) -->
+        <button class="menu-btn active" onclick="switchTab(event, 'panel1')">
+            <a href="https://b11313075.lovable.app/" target="rightFrame" style="color: inherit; text-decoration: none; width: 100%; display: inline-block;">
+                01 // 首頁
+            </a>
+        </button>
+
+        <!-- 02 // 成績查詢 (新頁面開啟) -->
+        <button class="menu-btn" onclick="switchTab(event, 'panel2')">
+            <a href="https://reurl.cc/VnVdVn" target="_blank" style="color: inherit; text-decoration: none; width: 100%; display: inline-block;">
+                02 // 成績查詢
+            </a>
+        </button>
+
+        <!-- 03 // 網絡矩陣 (修改為：右側 frame 開啟 Google 搜尋) -->
+        <button class="menu-btn" onclick="switchTab(event, 'panel3')">
+            <a href="https://www.google.com?igu=1" target="rightFrame" style="color: inherit; text-decoration: none; width: 100%; display: inline-block;">
+                03 // google
+            </a>
+        </button>
+
+        <button class="menu-btn" onclick="switchTab(event, 'panel4')">
+            <a href="https://reurl.cc/6XrVMM" target="_blank" style="color: inherit; text-decoration: none; width: 100%; display: inline-block;">
+                04 // 課表
+            </a>
+        </button>
+		
+        <button class="menu-btn" onclick="switchTab(event, 'panel5')">05 // 系統重置</button>
+
+        <!-- 06 // 健行 (新頁面開啟) -->
+        <button class="menu-btn" onclick="switchTab(event, 'panel6')">
+            <a href="https://www.uch.edu.tw/app/home.php#gsc.tab=0" target="_blank" style="color: inherit; text-decoration: none; width: 100%; display: inline-block;">
+                06 // 健行
+            </a>
+        </button>
+
+        <!-- 07 // 行程/行事曆查詢 (新頁面開啟) -->
+        <button class="menu-btn" onclick="switchTab(event, 'panel7')">
+            <a href="https://reurl.cc/eQYROb" target="_blank" style="color: inherit; text-decoration: none; width: 100%; display: inline-block;">
+                07 // 行程/行事曆查詢
+            </a>
+        </button>
+    </div>
+
+    <script>
+        // 內建 Web Audio API 電子音效
+        const audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        function playBeep(freq, type, duration) {
+            try {
+                const osc = audioCtx.createOscillator();
+                const gain = audioCtx.createGain();
+                osc.type = type || 'sine';
+                osc.frequency.value = freq || 440;
+                gain.gain.setValueAtTime(0.03, audioCtx.currentTime);
+                gain.gain.exponentialRampToValueAtTime(0.00001, audioCtx.currentTime + duration);
+                osc.connect(gain);
+                gain.connect(audioCtx.destination);
+                osc.start();
+                osc.stop(audioCtx.currentTime + duration);
+            } catch(e) { /* 瀏覽器阻擋自動播放時忽略 */ }
+        }
+
+        // 選單切換與跨視窗聯動控制
+        function switchTab(evt, panelId) {
+            playBeep(800, 'sine', 0.1);
+
+            // 1. 更新選單自身的 active 樣式
+            const menuBtns = document.getElementsByClassName("menu-btn");
+            for (let btn of menuBtns) {
+                btn.classList.remove("active");
+            }
+            evt.currentTarget.classList.add("active");
+
+            /* 
+               💡 跨 iframe 連動提示：
+               如果您希望點擊左邊這個 left.html 的選單時，
+               右邊那個 https://b11313075.lovable.app/ (Lovable 頁面) 能跟著切換，
+               
+               由於 Lovable 網域與本機網域不同，會受到瀏覽器「同源政策 (Same-Origin Policy)」限制。
+               未來如果您要進行深度功能聯動，建議使用 window.parent.postMessage() 機制來傳遞指令。
+            */
+        }
+    </script>
+</body>
+</html>
